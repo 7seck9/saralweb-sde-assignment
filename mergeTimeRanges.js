@@ -1,28 +1,18 @@
-function combineIntervals(intervals, maxGap) {
-  if (!intervals || intervals.length === 0) {
-    return [];
-  }
+const mergeTimeRanges = (ranges, threshold) => {
+  if (!Array.isArray(ranges) || ranges.length === 0) return [];
+  const sorted = ranges.slice().sort((a, b) => a[0] - b[0]);
+  const merged = [sorted[0]];
 
-  let sortedIntervals = [...intervals].sort((a, b) => a[0] - b[0]);
-
-  let result = [];
-  let start = sortedIntervals[0][0];
-  let end = sortedIntervals[0][1];
-
-  for (let i = 1; i < sortedIntervals.length; i++) {
-    let [nextStart, nextEnd] = sortedIntervals[i];
-
-    if (nextStart <= end + maxGap) {
-      end = Math.max(end, nextEnd);
+  for (let i = 1; i < sorted.length; i++) {
+    const prev = merged[merged.length - 1];
+    const curr = sorted[i];
+    if (curr[0] <= prev[1] + threshold) {
+      prev[1] = Math.max(prev[1], curr[1]);
     } else {
-      result.push([start, end]);
-      start = nextStart;
-      end = nextEnd;
+      merged.push(curr);
     }
   }
+  return merged;
+};
 
-  result.push([start, end]);
-  return result;
-}
-
-module.exports = { combineIntervals };
+module.exports = { mergeTimeRanges };
