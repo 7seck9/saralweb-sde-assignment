@@ -1,10 +1,10 @@
 {
   "name": "saralweb-sde-assignment",
   "version": "1.0.0",
-  "description": "Time range merger for Saralweb task",
+  "description": "SDE assignment solution for Saralweb - Nov 2025",
   "main": "mergeTimeRanges.js",
   "scripts": {
-    "test": "node test.js"
+    "start": "node test.js"
   },
   "author": "YASH CHAUHAN",
   "license": "ISC"
